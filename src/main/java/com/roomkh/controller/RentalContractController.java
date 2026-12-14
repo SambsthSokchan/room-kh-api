@@ -63,7 +63,7 @@ public class RentalContractController {
     @PatchMapping("/{contractId}/close")
     @PreAuthorize("hasRole('LANDLORD')")
     public ResponseEntity<ApiResponseDTO<RentalContractResponseDTO>> closeContract(
-            @PathVariable Long contractId,
+            @PathVariable("contractId") Long contractId,
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @Valid @RequestBody ContractEndRequestDTO request
     ) {
@@ -78,7 +78,7 @@ public class RentalContractController {
     @PatchMapping("/{contractId}/renew")
     @PreAuthorize("hasRole('LANDLORD')")
     public ResponseEntity<ApiResponseDTO<RentalContractResponseDTO>> renewContract(
-            @PathVariable Long contractId,
+            @PathVariable("contractId") Long contractId,
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @Valid @RequestBody ContractRenewalRequestDTO request
     ) {

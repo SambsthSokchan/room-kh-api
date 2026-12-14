@@ -1,11 +1,11 @@
 package com.roomkh.dto.request;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.roomkh.enums.RoomType;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 
 @Data
@@ -37,9 +37,10 @@ public class RoomRequestDTO {
     @Size(max = 150)
     private String nearbyUniversity;
 
+    @JsonAlias("description")
     private String roomDescription;
 
-    private List<@NotBlank @Size(max = 255) String> photoUrls = new ArrayList<>();
+    private List<@NotBlank @Size(max = 255) String> photoUrls;
 
-    private List<@NotBlank @Size(max = 100) String> facilities = new ArrayList<>();
+    private List<@NotBlank @Size(max = 100) String> facilities;
 }

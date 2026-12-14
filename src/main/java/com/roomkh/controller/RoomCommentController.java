@@ -37,7 +37,7 @@ public class RoomCommentController {
 
     @GetMapping("/room/{roomId}")
     public ResponseEntity<ApiResponseDTO<List<RoomCommentResponseDTO>>> getCommentsByRoom(
-            @PathVariable Long roomId
+            @PathVariable("roomId") Long roomId
     ) {
         return ResponseEntity.ok(ApiResponseDTO.ok(
                 "Room comments loaded",
@@ -47,7 +47,7 @@ public class RoomCommentController {
 
     @DeleteMapping("/{commentId}")
     public ResponseEntity<ApiResponseDTO<RoomCommentResponseDTO>> removeComment(
-            @PathVariable Long commentId,
+            @PathVariable("commentId") Long commentId,
             @AuthenticationPrincipal CustomUserDetails userDetails
     ) {
         boolean isAdmin = userDetails.getUser().getRole() == UserRole.ADMIN;

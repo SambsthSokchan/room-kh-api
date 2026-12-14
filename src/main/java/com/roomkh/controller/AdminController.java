@@ -24,6 +24,11 @@ public class AdminController {
 
     private final AdminService adminService;
 
+    @GetMapping("/rooms")
+    public ResponseEntity<ApiResponseDTO<List<RoomResponseDTO>>> getRooms() {
+        return ResponseEntity.ok(ApiResponseDTO.ok("Rooms loaded", adminService.getRooms()));
+    }
+
     @GetMapping("/rooms/pending")
     public ResponseEntity<ApiResponseDTO<List<RoomResponseDTO>>> getPendingRooms() {
         return ResponseEntity.ok(ApiResponseDTO.ok(
@@ -32,9 +37,9 @@ public class AdminController {
         ));
     }
 
-    @PostMapping("/rooms/{roomId}/moderate")
+    @RequestMapping(value = "/rooms/{roomId}/moderate", method = {RequestMethod.POST, RequestMethod.PATCH})
     public ResponseEntity<ApiResponseDTO<RoomModerationResponseDTO>> moderateRoom(
-            @PathVariable Long roomId,
+            @PathVariable("roomId") Long roomId,
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @Valid @RequestBody RoomModerationRequestDTO request
     ) {
@@ -47,9 +52,14 @@ public class AdminController {
                 .body(ApiResponseDTO.ok("Room moderation recorded", result));
     }
 
+    @GetMapping("/users")
+    public ResponseEntity<ApiResponseDTO<List<UserResponseDTO>>> getUsers() {
+        return ResponseEntity.ok(ApiResponseDTO.ok("Users loaded", adminService.getUsers()));
+    }
+
     @PostMapping("/users/{targetUserId}/actions")
     public ResponseEntity<ApiResponseDTO<UserManagementResponseDTO>> manageUser(
-            @PathVariable Long targetUserId,
+            @PathVariable("targetUserId") Long targetUserId,
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @Valid @RequestBody UserManagementRequestDTO request
     ) {
@@ -63,7 +73,7 @@ public class AdminController {
 
     @GetMapping("/users/{targetUserId}/audit")
     public ResponseEntity<ApiResponseDTO<List<UserManagementResponseDTO>>> getUserAuditHistory(
-            @PathVariable Long targetUserId
+            @PathVariable("targetUserId") Long targetUserId
     ) {
         return ResponseEntity.ok(ApiResponseDTO.ok(
                 "User audit history loaded",

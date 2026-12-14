@@ -58,7 +58,7 @@ public class RoomReportController {
     @PatchMapping("/{reportId}/review")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponseDTO<RoomReportResponseDTO>> reviewReport(
-            @PathVariable Long reportId,
+            @PathVariable("reportId") Long reportId,
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @Valid @RequestBody ReportReviewRequestDTO review
     ) {

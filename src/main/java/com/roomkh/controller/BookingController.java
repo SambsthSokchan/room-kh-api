@@ -4,6 +4,7 @@ import com.roomkh.dto.request.BookingRequestDTO;
 import com.roomkh.dto.request.BookingReviewRequestDTO;
 import com.roomkh.dto.response.ApiResponseDTO;
 import com.roomkh.dto.response.BookingResponseDTO;
+import com.roomkh.enums.UserRole;
 import com.roomkh.security.CustomUserDetails;
 import com.roomkh.service.BookingService;
 import jakarta.validation.Valid;
@@ -22,6 +23,18 @@ import java.util.List;
 public class BookingController {
 
     private final BookingService bookingService;
+
+    @GetMapping
+    @PreAuthorize("hasAnyRole('RENTER', 'LANDLORD')")
+    public ResponseEntity<ApiResponseDTO<List<BookingResponseDTO>>> getBookings(
+            @AuthenticationPrincipal CustomUserDetails userDetails
+    ) {
+        Long userId = userDetails.getUser().getUserId();
+        List<BookingResponseDTO> bookings = userDetails.getUser().getRole() == UserRole.LANDLORD
+                ? bookingService.getLandlordBookings(userId)
+                : bookingService.getMyBookings(userId);
+        return ResponseEntity.ok(ApiResponseDTO.ok("Bookings loaded", bookings));
+    }
 
     @PostMapping
     @PreAuthorize("hasRole('RENTER')")
@@ -51,7 +64,7 @@ public class BookingController {
     @PatchMapping("/{bookingId}/cancel")
     @PreAuthorize("hasRole('RENTER')")
     public ResponseEntity<ApiResponseDTO<BookingResponseDTO>> cancelBooking(
-            @PathVariable Long bookingId,
+            @PathVariable("bookingId") Long bookingId,
             @AuthenticationPrincipal CustomUserDetails userDetails
     ) {
         BookingResponseDTO cancelled = bookingService.cancelBooking(
@@ -75,7 +88,7 @@ public class BookingController {
     @PatchMapping("/{bookingId}/review")
     @PreAuthorize("hasRole('LANDLORD')")
     public ResponseEntity<ApiResponseDTO<BookingResponseDTO>> reviewBooking(
-            @PathVariable Long bookingId,
+            @PathVariable("bookingId") Long bookingId,
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @Valid @RequestBody BookingReviewRequestDTO review
     ) {

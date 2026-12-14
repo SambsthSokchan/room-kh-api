@@ -13,6 +13,7 @@ import java.util.List;
 public interface RoomService {
     RoomResponseDTO createRoom(Long landlordUserId, RoomRequestDTO request);
     List<RoomResponseDTO> getMyRooms(Long landlordUserId);
+    RoomResponseDTO updateRoom(Long roomId, Long landlordUserId, RoomRequestDTO request);
     RoomResponseDTO updateRoomStatus(Long roomId, Long landlordUserId, RoomStatusRequestDTO request);
     Page<RoomResponseDTO> searchPublicRooms(
             String city,

@@ -11,6 +11,7 @@ import com.roomkh.exception.ConflictException;
 import com.roomkh.exception.ForbiddenException;
 import com.roomkh.exception.ResourceNotFoundException;
 import com.roomkh.mapper.RoomMapper;
+import com.roomkh.mapper.UserMapper;
 import com.roomkh.repository.*;
 import com.roomkh.service.AdminService;
 import lombok.RequiredArgsConstructor;
@@ -32,6 +33,23 @@ public class AdminServiceImpl implements AdminService {
     private final BroadcastMessageRepository broadcastMessageRepository;
     private final NotificationRepository notificationRepository;
     private final RoomMapper roomMapper;
+    private final UserMapper userMapper;
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<UserResponseDTO> getUsers() {
+        return userRepository.findAll().stream()
+                .map(userMapper::toResponse)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<RoomResponseDTO> getRooms() {
+        return roomRepository.findAll().stream()
+                .map(roomMapper::toResponse)
+                .toList();
+    }
 
     @Override
     @Transactional(readOnly = true)

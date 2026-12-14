@@ -42,7 +42,7 @@ public class NotificationController {
 
     @PatchMapping("/{notificationId}/read")
     public ResponseEntity<ApiResponseDTO<NotificationResponseDTO>> markAsRead(
-            @PathVariable Long notificationId,
+            @PathVariable("notificationId") Long notificationId,
             @AuthenticationPrincipal CustomUserDetails userDetails
     ) {
         NotificationResponseDTO updated = notificationService.markAsRead(

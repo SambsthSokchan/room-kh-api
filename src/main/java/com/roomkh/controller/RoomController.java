@@ -49,10 +49,21 @@ public class RoomController {
         return ResponseEntity.ok(ApiResponseDTO.ok("Your rooms loaded", rooms));
     }
 
+    @PutMapping("/{roomId}")
+    @PreAuthorize("hasRole('LANDLORD')")
+    public ResponseEntity<ApiResponseDTO<RoomResponseDTO>> updateRoom(
+            @PathVariable("roomId") Long roomId,
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            @Valid @RequestBody RoomRequestDTO request
+    ) {
+        RoomResponseDTO updated = roomService.updateRoom(roomId, userDetails.getUser().getUserId(), request);
+        return ResponseEntity.ok(ApiResponseDTO.ok("Room updated and submitted for admin review", updated));
+    }
+
     @PatchMapping("/{roomId}/status")
     @PreAuthorize("hasRole('LANDLORD')")
     public ResponseEntity<ApiResponseDTO<RoomResponseDTO>> updateRoomStatus(
-            @PathVariable Long roomId,
+            @PathVariable("roomId") Long roomId,
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @Valid @RequestBody RoomStatusRequestDTO request
     ) {
@@ -66,14 +77,14 @@ public class RoomController {
 
     @GetMapping("/public")
     public ResponseEntity<ApiResponseDTO<Page<RoomResponseDTO>>> searchPublicRooms(
-            @RequestParam(required = false) String city,
-            @RequestParam(required = false) String district,
-            @RequestParam(required = false) String nearbyUniversity,
-            @RequestParam(required = false) RoomType roomType,
-            @RequestParam(required = false) BigDecimal minRent,
-            @RequestParam(required = false) BigDecimal maxRent,
-            @RequestParam(required = false) String facility,
-            @RequestParam(required = false) String keyword,
+            @RequestParam(name = "city", required = false) String city,
+            @RequestParam(name = "district", required = false) String district,
+            @RequestParam(name = "nearbyUniversity", required = false) String nearbyUniversity,
+            @RequestParam(name = "roomType", required = false) RoomType roomType,
+            @RequestParam(name = "minRent", required = false) BigDecimal minRent,
+            @RequestParam(name = "maxRent", required = false) BigDecimal maxRent,
+            @RequestParam(name = "facility", required = false) String facility,
+            @RequestParam(name = "keyword", required = false) String keyword,
             @PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable
     ) {
         Page<RoomResponseDTO> results = roomService.searchPublicRooms(
@@ -83,7 +94,7 @@ public class RoomController {
     }
 
     @GetMapping("/public/{roomId}")
-    public ResponseEntity<ApiResponseDTO<RoomResponseDTO>> getPublicRoomById(@PathVariable Long roomId) {
+    public ResponseEntity<ApiResponseDTO<RoomResponseDTO>> getPublicRoomById(@PathVariable("roomId") Long roomId) {
         return ResponseEntity.ok(ApiResponseDTO.ok("Room details loaded", roomService.getPublicRoomById(roomId)));
     }
 }

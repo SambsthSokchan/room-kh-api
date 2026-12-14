@@ -13,6 +13,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByEmail(String email);
     boolean existsByEmail(String email);
     boolean existsByPhoneNumber(String phoneNumber);
+    boolean existsByPhoneNumberAndUserIdNot(String phoneNumber, Long userId);
     List<User> findByStatus(UserStatus status);
     List<User> findByUserSegmentAndStatus(UserSegment userSegment, UserStatus status);
     List<User> findByRoleAndStatus(UserRole role, UserStatus status);

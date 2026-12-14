@@ -54,7 +54,7 @@ public class LandlordUpgradeRequestController {
     @PatchMapping("/{requestId}/review")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponseDTO<LandlordUpgradeRequestResponseDTO>> reviewRequest(
-            @PathVariable Long requestId,
+            @PathVariable("requestId") Long requestId,
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @Valid @RequestBody LandlordReviewRequestDTO review
     ) {

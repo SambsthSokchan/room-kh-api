@@ -104,6 +104,42 @@ public class RoomServiceImpl implements RoomService {
 
     @Override
     @Transactional
+    public RoomResponseDTO updateRoom(Long roomId, Long landlordUserId, RoomRequestDTO dto) {
+        Room room = roomRepository.findById(roomId)
+                .orElseThrow(() -> new ResourceNotFoundException("Room not found"));
+        if (!room.getLandlord().getUser().getUserId().equals(landlordUserId)) {
+            throw new ForbiddenException("You do not own this room listing");
+        }
+
+        room.setRoomTitle(dto.getRoomTitle().trim());
+        room.setRoomType(dto.getRoomType());
+        room.setMonthlyRent(dto.getMonthlyRent());
+        room.setRoomAddress(dto.getRoomAddress().trim());
+        room.setDistrict(dto.getDistrict());
+        room.setCity(dto.getCity().trim());
+        room.setNearbyUniversity(dto.getNearbyUniversity());
+        room.setRoomDescription(dto.getRoomDescription());
+        room.setModerationStatus(ModerationStatus.PENDING);
+
+        if (dto.getPhotoUrls() != null) {
+            room.getPhotos().clear();
+            for (int i = 0; i < dto.getPhotoUrls().size(); i++) {
+                room.getPhotos().add(RoomPhoto.builder().room(room)
+                        .photoUrl(dto.getPhotoUrls().get(i).trim())
+                        .photoType(i == 0 ? "COVER" : "GALLERY").build());
+            }
+        }
+        if (dto.getFacilities() != null) {
+            room.getFacilities().clear();
+            dto.getFacilities().stream().map(String::trim).filter(name -> !name.isBlank()).distinct()
+                    .forEach(name -> room.getFacilities().add(
+                            RoomFacility.builder().room(room).facilityName(name).build()));
+        }
+        return roomMapper.toResponse(roomRepository.save(room));
+    }
+
+    @Override
+    @Transactional
     public RoomResponseDTO updateRoomStatus(Long roomId, Long landlordUserId, RoomStatusRequestDTO dto) {
         Room room = roomRepository.findById(roomId)
                 .orElseThrow(() -> new ResourceNotFoundException("Room not found"));

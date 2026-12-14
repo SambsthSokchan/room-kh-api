@@ -58,7 +58,7 @@ public class SupportRequestController {
     @PatchMapping("/{supportId}/review")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponseDTO<SupportRequestResponseDTO>> reviewSupportRequest(
-            @PathVariable Long supportId,
+            @PathVariable("supportId") Long supportId,
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @Valid @RequestBody ReportReviewRequestDTO review
     ) {

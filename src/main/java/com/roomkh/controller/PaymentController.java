@@ -40,7 +40,7 @@ public class PaymentController {
     @PatchMapping("/{paymentId}/mark-paid")
     @PreAuthorize("hasRole('LANDLORD')")
     public ResponseEntity<ApiResponseDTO<PaymentResponseDTO>> markAsPaid(
-            @PathVariable Long paymentId,
+            @PathVariable("paymentId") Long paymentId,
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @Valid @RequestBody PaymentMarkPaidRequestDTO request
     ) {
@@ -76,7 +76,7 @@ public class PaymentController {
 
     @GetMapping("/contract/{contractId}")
     public ResponseEntity<ApiResponseDTO<List<PaymentResponseDTO>>> getContractPayments(
-            @PathVariable Long contractId,
+            @PathVariable("contractId") Long contractId,
             @AuthenticationPrincipal CustomUserDetails userDetails
     ) {
         return ResponseEntity.ok(ApiResponseDTO.ok(

@@ -35,7 +35,7 @@ public class RoomRatingController {
 
     @GetMapping("/room/{roomId}")
     public ResponseEntity<ApiResponseDTO<List<RoomRatingResponseDTO>>> getRatingsByRoom(
-            @PathVariable Long roomId
+            @PathVariable("roomId") Long roomId
     ) {
         return ResponseEntity.ok(ApiResponseDTO.ok(
                 "Room ratings loaded",
@@ -45,7 +45,7 @@ public class RoomRatingController {
 
     @DeleteMapping("/{ratingId}")
     public ResponseEntity<ApiResponseDTO<Void>> deleteRating(
-            @PathVariable Long ratingId,
+            @PathVariable("ratingId") Long ratingId,
             @AuthenticationPrincipal CustomUserDetails userDetails
     ) {
         boolean isAdmin = userDetails.getUser().getRole() == UserRole.ADMIN;

@@ -58,7 +58,7 @@ public class DisputeReportController {
     @PatchMapping("/{disputeId}/review")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponseDTO<DisputeReportResponseDTO>> reviewDispute(
-            @PathVariable Long disputeId,
+            @PathVariable("disputeId") Long disputeId,
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @Valid @RequestBody ReportReviewRequestDTO review
     ) {
