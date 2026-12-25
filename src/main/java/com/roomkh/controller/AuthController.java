@@ -2,10 +2,13 @@ package com.roomkh.controller;
 
 import com.roomkh.dto.request.LoginRequestDTO;
 import com.roomkh.dto.request.RegisterRequestDTO;
+import com.roomkh.dto.request.ForgotPasswordRequestDTO;
+import com.roomkh.dto.request.ResetPasswordRequestDTO;
 import com.roomkh.dto.response.ApiResponseDTO;
 import com.roomkh.dto.response.AuthResponseDTO;
 import com.roomkh.dto.response.UserResponseDTO;
 import com.roomkh.service.AuthService;
+import com.roomkh.service.PasswordResetService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -18,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final AuthService authService;
+    private final PasswordResetService passwordResetService;
 
     @PostMapping("/register")
     public ResponseEntity<ApiResponseDTO<UserResponseDTO>> register(
@@ -34,5 +38,17 @@ public class AuthController {
     ) {
         AuthResponseDTO auth = authService.login(request);
         return ResponseEntity.ok(ApiResponseDTO.ok("Login successful", auth));
+    }
+
+    @PostMapping("/forgot-password")
+    public ResponseEntity<ApiResponseDTO<Void>> forgotPassword(@Valid @RequestBody ForgotPasswordRequestDTO request) {
+        passwordResetService.requestReset(request.getEmail());
+        return ResponseEntity.ok(ApiResponseDTO.ok("If the account exists, a 6-digit OTP has been sent", null));
+    }
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<ApiResponseDTO<Void>> resetPassword(@Valid @RequestBody ResetPasswordRequestDTO request) {
+        passwordResetService.resetPassword(request.getToken(), request.getNewPassword(), request.getConfirmPassword());
+        return ResponseEntity.ok(ApiResponseDTO.ok("Password reset successful", null));
     }
 }
